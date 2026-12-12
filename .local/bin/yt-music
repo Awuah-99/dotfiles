@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""
+usage: yt-music URL
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+BASE = Path.home() / "Music"
+STATE = Path.home() / ".local" / "share" / "yt-music"
+
+COMMON = ["--yes-playlist", "--ignore-errors", "--embed-metadata",
+          "--sleep-interval", "2"]
+PROFILES = [
+            "-f", "ba/b", "-x", "--audio-format", "best", "--audio-quality",
+            "0", "--embed-thumbnail",
+            "--download-archive", str(STATE / "music.txt"),
+            "-o", str(BASE/"%(playlist_title)s" /
+                      "%(playlist_index)02d - %(title)s.%(ext)s"),
+            ]
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    url = sys.argv[1]
+    STATE.mkdir(parents=True, exist_ok=True)
+    BASE.mkdir(parents=True, exist_ok=True)
+    cmd = ["yt-dlp", *COMMON, *PROFILES, url]
+    sys.exit(subprocess.run(cmd).returncode)
+
+if __name__ == "__main__":
+    main()

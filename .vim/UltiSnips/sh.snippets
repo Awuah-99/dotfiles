@@ -1,0 +1,11 @@
+snippet bashheader "Bash Script Header" b
+#!/bin/bash
+
+# Author: `!v substitute(system("git config user.name"), '\n$', '', '')`
+# Date: `!v strftime("%Y-%m-%d")`
+# Description: ${1:Description of script}
+
+set -euo pipefail
+
+${2:# Your code here}
+endsnippet

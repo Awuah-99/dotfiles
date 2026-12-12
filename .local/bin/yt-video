@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""
+usage: yt-video URL
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+BASE = Path.home() / "Videos"
+STATE = Path.home() / ".local" / "share" / "yt-video"
+
+COMMON = ["--yes-playlist", "--ignore-errors", "--embed-metadata",
+          "--sleep-interval", "2"
+		 ]
+
+PROFILES = [
+            "-S", "res:1080", "--merge-output-format", "mkv",
+            "--write-subs", "--sub-langs", "en.*", "--embed-subs",
+            "--download-archive", str(STATE / "courses.txt"),
+            "-o", str(BASE/ "%(playlist_index)s" /
+                      "%(playlist_index)03d - %(title)s.%(ext)s"),
+            ]
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    url = sys.argv[1]
+    STATE.mkdir(parents=True, exist_ok=True)
+    BASE.mkdir(parents=True, exist_ok=True)
+    cmd = ["yt-dlp", *COMMON, *PROFILES, url]
+    sys.exit(subprocess.run(cmd).returncode)
+
+if __name__ == "__main__":
+    main()

@@ -99,5 +99,8 @@ let g:UltiSnipsExpandTrigger="<C-j>"
 let g:UltiSnipsJumpForwardTrigger="<C-j>"
 let g:UltiSnipsJumpBackwardTrigger="<C-k>"
 
+let g:tex_flavor = 'latex'
+filetype plugin on 
+
 " Stop the Autocomplete plugin from taking Ctrl-j
 imap <F12> <Plug>(MUcompleteCycFwd)

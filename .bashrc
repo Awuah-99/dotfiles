@@ -97,6 +97,8 @@ fi
 # ~/.bash_aliases, instead of adding them here directly.
 # See /usr/share/doc/bash-doc/examples in the bash-doc package.
 
+# Path for DOTFILES
+export DOTFILES=$HOME/.config/dotfiles.git
 alias gitdf='/usr/bin/git --git-dir=$DOTFILES --work-tree=$HOME'
 
 if [ -f ~/.bash_aliases ]; then

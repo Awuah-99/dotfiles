@@ -1,0 +1,12 @@
+   # Ignore actual secrets if they ever slip in
+   *.pem
+   *.key
+   .env
+   .env.local
+   
+   # Ignore plugin directories (you should reinstall these via PlugInstall)
+   .vim/plugged/
+   
+   # Ignore OS-specific junk
+   .DS_Store
+   Thumbs.db

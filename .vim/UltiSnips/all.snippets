@@ -60,7 +60,7 @@ SOFTWARE.
 endsnippet
 
 snippet readme "Dynamic Project README" b
- `!v fnamemodify(getcwd(), ':t')`
+# `!v fnamemodify(getcwd(), ':t')`
 
 > Created by **`!v substitute(system("git config user.name"), '\n$', '', '')`** on `!v strftime("%B %d, %Y")`
 
@@ -68,7 +68,8 @@ snippet readme "Dynamic Project README" b
 ${1:Brief description of what this project does.}
 
 ## 🚀 Installation
-```bash
+\`\`\`bash
 git clone ${2:https://github.com/yourusername/repo.git}
 cd `!v fnamemodify(getcwd(), ':t')`
+\`\`\`
 endsnippet
